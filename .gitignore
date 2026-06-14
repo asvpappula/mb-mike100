@@ -1,0 +1,24 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor / OS / agent tooling
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+Thumbs.db
+.claude/
+
+# Build / cache
+.vite
+
+# Research artifact (raw scrape — not part of the app)
+linktree_dump.html

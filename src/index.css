@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — Mikel Barbershop
+   Lane: modern street · near-black · warm bone · brass accent.
+   HSL channel triplets so Tailwind alpha modifiers (e.g. /60) work.
+   ============================================================ */
+@layer base {
+  :root {
+    /* Palette sampled from the brand logo: heavy black outlines, cool concrete
+       gray + white highlights, the vivid "100"/money green, and the blue wave.
+       Token NAMES are unchanged (brass = primary accent) so no components move. */
+    --bg: 220 16% 7%; /* near-black, cool — the logo's black outlines */
+    --surface: 220 13% 11%; /* card surface */
+    --surface-2: 220 12% 16%; /* raised surface */
+    --line: 210 14% 84%; /* cool hairline (logo gray / white) */
+
+    --ink: 210 16% 94%; /* cool near-white — primary text */
+    --ink-muted: 212 12% 68%; /* secondary text */
+    --ink-faint: 214 12% 54%; /* tertiary / captions (kept >= 4.5:1 on bg) */
+
+    --brass: 96 56% 47%; /* GREEN — the "100" / money (primary accent) */
+    --brass-deep: 98 60% 33%; /* deep green (pressed / active) */
+    --accent: 214 82% 62%; /* BLUE — the wave (sharp accent, used sparingly) */
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    border-color: hsl(var(--line) / 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle vignette so the near-black never feels flat */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(70% 50% at 50% -10%, hsl(96 45% 26% / 0.12), transparent 70%),
+      radial-gradient(60% 45% at 100% 110%, hsl(214 55% 26% / 0.22), transparent 70%);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold uppercase tracking-tight text-ink;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: hsl(var(--brass) / 0.85);
+    color: hsl(var(--bg));
+  }
+
+  /* Visible, on-brand focus ring everywhere */
+  :focus-visible {
+    outline: 2px solid hsl(var(--brass));
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  /* Honour reduced-motion globally */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  /* Slim, on-theme scrollbar (progressive enhancement) */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--surface-2));
+    border: 3px solid hsl(var(--bg));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--brass-deep));
+  }
+}
+
+/* ============================================================
+   Component utilities
+   ============================================================ */
+@layer components {
+  /* Small uppercase tracked label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-display text-xs font-medium uppercase tracking-widee text-brass;
+  }
+
+  .rule {
+    @apply h-px w-10 bg-brass/70;
+  }
+
+  /* Buttons -------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-display text-sm font-semibold uppercase tracking-widee
+      transition-colors duration-200 select-none;
+    min-height: 44px; /* a11y touch target */
+    padding-inline: 1.25rem;
+  }
+  .btn-primary {
+    @apply btn bg-brass text-bg hover:bg-brass/90 active:bg-brass-deep;
+  }
+  .btn-outline {
+    @apply btn border border-line/25 bg-transparent text-ink hover:border-brass/70 hover:text-brass;
+  }
+  .btn-ghost {
+    @apply btn text-ink-muted hover:text-ink;
+  }
+  .btn-sm {
+    @apply text-xs;
+    min-height: 40px;
+    padding-inline: 0.9rem;
+  }
+
+  /* Surfaces ------------------------------------------------- */
+  .card {
+    @apply rounded-lg bg-surface;
+    border: 1px solid hsl(var(--line) / 0.14);
+    box-shadow: inset 0 1px 0 0 hsl(var(--line) / 0.04);
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:border-brass/40 hover:bg-surface-2;
+  }
+
+  /* Section rhythm ------------------------------------------- */
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .link-quiet {
+    @apply text-ink-muted underline-offset-4 transition-colors hover:text-brass hover:underline;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Faint diagonal hatch used inside placeholder image tiles */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      45deg,
+      hsl(var(--line) / 0.05) 0,
+      hsl(var(--line) / 0.05) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  }
+}

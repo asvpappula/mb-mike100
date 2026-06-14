@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f1115" />
+
+    <!-- Primary meta (per-page values are managed at runtime by the Seo component) -->
+    <title>{{BUSINESS_NAME}} — Fresh Fades &amp; Sharp Line-ups</title>
+    <meta
+      name="description"
+      content="{{BUSINESS_NAME}} — clean fades, sharp line-ups and beard work at two neighbourhood shops. Walk in, or book online in a minute."
+    />
+    <meta name="keywords" content="barber, fades, taper fade, beard trim, line-up, hot towel shave, kids haircut, mens haircut near me" />
+    <link rel="canonical" href="https://example.com/" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="business.business" />
+    <meta property="og:site_name" content="{{BUSINESS_NAME}}" />
+    <meta property="og:title" content="{{BUSINESS_NAME}} — Fresh Fades &amp; Sharp Line-ups" />
+    <meta property="og:description" content="Clean fades, sharp line-ups and proper beard work. Walk in, or book online in a minute." />
+    <meta property="og:url" content="https://example.com/" />
+    <!-- TODO: replace /og.svg with an approved 1200x630 PNG -->
+    <meta property="og:image" content="/og.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{BUSINESS_NAME}} — Fresh Fades &amp; Sharp Line-ups" />
+    <meta name="twitter:description" content="Clean fades, sharp line-ups and proper beard work. Walk in, or book online in a minute." />
+    <meta name="twitter:image" content="/og.svg" />
+
+    <!-- Fonts: Oswald (display, condensed grotesque) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      LocalBusiness structured data (PLACEHOLDER TEMPLATE).
+      Fill in {{TOKENS}} before launch. The only real value is the Instagram URL.
+      geo/openingHours intentionally omitted until confirmed (do not fabricate).
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BarberShop",
+        "@id": "https://example.com/#business",
+        "name": "{{BUSINESS_NAME}}",
+        "url": "https://example.com/",
+        "image": "https://example.com/og.svg",
+        "telephone": "{{PHONE}}",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "{{ADDRESS}}"
+        },
+        "sameAs": [
+          "https://www.instagram.com/mb_mike100/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      {{BUSINESS_NAME}} — fresh fades and sharp line-ups. Book online. This site needs
+      JavaScript enabled.
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
